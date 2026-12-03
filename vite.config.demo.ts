@@ -14,7 +14,7 @@ export default defineConfig({
     },
   },
   build: {
-    outDir: resolve(import.meta.dirname, 'dist'),
+    outDir: resolve(import.meta.dirname, 'dist-demo'),
     emptyOutDir: true,
   },
 })
