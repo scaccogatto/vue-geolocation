@@ -12,6 +12,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `useGeolocation()`: a `PERMISSION_DENIED` error from the watch now clears the watch and resets `isWatching` to `false`, so a later `watchLocation()` starts a fresh watch (and a fresh permission prompt) instead of returning the dead `watchID`. Transient errors (`POSITION_UNAVAILABLE`, `TIMEOUT`) keep the watch running as before.
 - Dropped the stale `vite` npm keyword.
 - The package no longer ships `dist/index.d.ts.map`: it pointed to `src/index.ts`, which is not published.
+- Tooling: the library is now type-checked with TypeScript 7 and linted with oxlint (ESLint and `vite-plugin-dts` are gone). Declarations are emitted by `tsc`, and `dist/index.d.cts` is derived from `dist/index.d.ts` by `scripts/emit-cts-types.mjs`. The demo type-check still runs vue-tsc on TypeScript 6. The published declarations declare the same API.
 - Release workflow: publishes only from `v*` tags whose name matches the `package.json` version, runs lint, typecheck, tests, build and package checks before publishing, and uses the npm bundled with Node 24 instead of an unpinned `npm@latest`. Manual `workflow_dispatch` releases are gone.
 
 ### Fixed

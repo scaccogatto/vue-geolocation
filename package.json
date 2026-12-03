@@ -1,7 +1,7 @@
 {
   "name": "vue-browser-geolocation",
   "version": "3.1.0",
-  "description": "Tiny, type-safe Geolocation for Vue 3 — a reactive useGeolocation() composable and standalone Promise-based helpers.",
+  "description": "Tiny, type-safe Geolocation for Vue 3 \u2014 a reactive useGeolocation() composable and standalone Promise-based helpers.",
   "author": {
     "name": "Marco Boffo",
     "email": "marcoboffo.waves@gmail.com"
@@ -48,16 +48,16 @@
     "dist"
   ],
   "scripts": {
-    "build": "vite build",
-    "typecheck": "tsc --noEmit && npm run typecheck-demo",
+    "build": "vite build && node ./node_modules/typescript/bin/tsc -p tsconfig.build.json --emitDeclarationOnly && node scripts/emit-cts-types.mjs dist",
+    "typecheck": "node ./node_modules/typescript/bin/tsc --noEmit && npm run typecheck-demo",
     "test": "vitest run",
     "test:watch": "vitest",
     "coverage": "vitest run --coverage",
-    "lint": "eslint .",
+    "lint": "oxlint",
     "prepublishOnly": "npm run typecheck && npm run test && npm run build",
     "build-demo": "vite build --config vite.config.demo.ts",
     "dev-demo": "vite --config vite.config.demo.ts",
-    "typecheck-demo": "vue-tsc --noEmit -p tsconfig.demo.json",
+    "typecheck-demo": "node scripts/vue-tsc6.mjs --noEmit -p tsconfig.demo.json",
     "lint:package": "publint --strict && attw --pack ."
   },
   "peerDependencies": {
@@ -65,17 +65,15 @@
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.18.5",
-    "@eslint/js": "^10.0.1",
     "@types/node": "^26.6.5",
+    "@typescript/typescript6": "^6.0.2",
     "@vitejs/plugin-vue": "^6.1.1",
     "@vitest/coverage-v8": "^5.0.4",
-    "eslint": "^10.16.0",
     "jsdom": "^31.0.1",
+    "oxlint": "^1.96.0",
     "publint": "^0.3.25",
-    "typescript": "^6.0.3",
-    "typescript-eslint": "^8.71.2",
+    "typescript": "^7.0.2",
     "vite": "^8.4.1",
-    "vite-plugin-dts": "^5.0.3",
     "vitest": "^5.0.4",
     "vue": "^3.5.47",
     "vue-tsc": "^3.3.13"
